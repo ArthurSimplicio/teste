@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul class="nome">
+        
+    </ul>
+    <script>
+        const getNome = async () => {
+    const url = "https://meupetshop.onrender.com/users"
+    const nome = await fetch(url).then(res => res.json())
+    const lista = nome.users
+    console.log(
+        lista.map(e => e.name)
+    )
+    const novaLista = document.querySelector('.nome')
+    lista.map(e => {
+        let novoElemento = document.createElement('li')
+        novoElemento.innerHTML = `${e.name}`
+        novaLista.appendChild(novoElemento)
+    })
+}
+getNome()
+    </script>
+</body>
+</html>
